@@ -1,0 +1,47 @@
+[build]
+  publish = "."
+  command = "echo 'Build complete'"
+
+# Redirect rules untuk admin
+[[redirects]]
+  from = "/admin"
+  to = "/admin/login.html"
+  status = 200
+
+[[redirects]]
+  from = "/admin/dashboard.html"
+  to = "/.netlify/functions/admin-auth"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/admin/api/login"
+  to = "/.netlify/functions/admin-login"
+  status = 200
+
+[[redirects]]
+  from = "/admin/api/logout"
+  to = "/.netlify/functions/admin-logout"
+  status = 200
+
+# Environment variables (akan diisi di dashboard Netlify)
+[build.environment]
+  NODE_VERSION = "18"
+
+[functions]
+  # Directory untuk functions
+  directory = "netlify/functions/"
+  
+  # Node.js version untuk functions
+  node_bundler = "esbuild"
+
+# Konfigurasi untuk deploy preview
+[context.deploy-preview.environment]
+  NODE_ENV = "development"
+
+[context.production.environment]
+  NODE_ENV = "production"
+
+# Konfigurasi untuk branch deploy
+[context.branch-deploy.environment]
+  NODE_ENV = "development"
